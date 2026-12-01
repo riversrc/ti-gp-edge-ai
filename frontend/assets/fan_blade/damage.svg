@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- Fan icon for the "damage" scenario, from TI's fan blade demo (dashboard.html). -->
+<style>.spin{transform-origin:50px 50px;animation:spin 2.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style><circle cx="50" cy="50" r="46" fill="none" stroke="#30363d" stroke-width="3"/>
+            <g class="spin">
+              <g transform="rotate(60 50 50)"><path d="M50,50 C58,40 58,15 50,6 C42,15 42,40 50,50 Z" fill="#58a6ff"/></g>
+              <g transform="rotate(120 50 50)"><path d="M50,50 C58,40 58,15 50,6 C42,15 42,40 50,50 Z" fill="#58a6ff"/></g>
+              <g transform="rotate(180 50 50)"><path d="M50,50 C58,40 58,15 50,6 C42,15 42,40 50,50 Z" fill="#58a6ff"/></g>
+              <g transform="rotate(240 50 50)"><path d="M50,50 C58,40 58,15 50,6 C42,15 42,40 50,50 Z" fill="#58a6ff"/></g>
+              <g transform="rotate(300 50 50)"><path d="M50,50 C58,40 58,15 50,6 C42,15 42,40 50,50 Z" fill="#58a6ff"/></g>
+              <g transform="rotate(0 50 50)"><path d="M50,50 L53,37 L48,33 L45,41 Z" fill="#f85149"/></g>
+            </g>
+            <circle cx="50" cy="50" r="8" fill="#8b949e"/>
+</svg>
