@@ -1,5 +1,42 @@
-<!--
-  Dashboard page. Has a permanent top bar (title, demo dropdown, connection
-  status) and, below it, an empty widget grid that app.js fills in. Loads
-  vendor/chart.umd.min.js, the widget files, then app.js. Not implemented yet.
--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GP Edge AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">GP Edge AI</span>
+    <span class="demo-title" id="demo-title"></span>
+    <span class="spacer"></span>
+    <label class="picker">
+      <span class="picker-label">Demo</span>
+      <select id="demo-select">
+        <option value="" disabled selected>Choose a demo...</option>
+      </select>
+    </label>
+    <span class="conn" id="conn"><span class="dot"></span><span id="conn-text">Connecting...</span></span>
+    <span class="fps" id="fps">-- fps</span>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="toast" id="toast" role="alert"></div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <!-- common.js has to load before the widgets -->
+  <script src="widgets/common.js"></script>
+  <script src="widgets/message.js"></script>
+  <script src="widgets/scenario_buttons.js"></script>
+  <script src="widgets/line_chart.js"></script>
+  <script src="widgets/status.js"></script>
+  <script src="widgets/image.js"></script>
+  <script src="widgets/history_bars.js"></script>
+  <script src="widgets/metrics.js"></script>
+  <script src="widgets/usage_bars.js"></script>
+  <script src="widgets/pipeline_view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
