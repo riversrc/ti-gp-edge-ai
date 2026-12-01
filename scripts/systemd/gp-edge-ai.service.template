@@ -1,0 +1,15 @@
+# systemd service. setup.sh fills in {{ROOT}} and installs it.
+[Unit]
+Description=GP Edge AI demo platform
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory={{ROOT}}
+ExecStart=/usr/bin/env python3 {{ROOT}}/backend/main.py
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
