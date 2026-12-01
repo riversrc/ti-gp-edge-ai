@@ -22,9 +22,9 @@ One rule:
    under that name. The chain still continues with that result as "previous".
 3. A block can read a saved result by its **bare name** (no `pre.` or `post.`
    prefix), in one of two ways:
-   - `input: <name>` — `run()` receives that one value instead of the previous
+   - `input: <name>` - `run()` receives that one value instead of the previous
      result.
-   - `compare: [a, b]` — `run()` receives a list `[value_a, value_b]`.
+   - `compare: [a, b]` - `run()` receives a list `[value_a, value_b]`.
 
 `Block.resolve_input(previous, values)` implements this, so `pipeline.py` just
 calls it before each `run()`.
@@ -67,7 +67,7 @@ real value **before** the dashboard list is put in the "demo" message, so
 widgets only ever see plain values.
 
 Not resolved: the `source` and `value` settings, and any other setting that
-points into a frame (`outputs.…`, `signals.…`, `timing_us`, `system.…`). Those
+points into a frame (`outputs....`, `signals....`, `timing_us`, `system....`). Those
 are read by the widget at runtime. A reference to a section that exists but a
 key that does not is an error.
 
@@ -90,7 +90,7 @@ On load, raise a clear error (naming the file and key) for:
 
 ## Paths
 
-Every file path in a YAML (`datasets/…`, `models/…`) is resolved relative to the
+Every file path in a YAML (`datasets/...`, `models/...`) is resolved relative to the
 **repo root**, never the working directory:
 
 ```python
@@ -98,7 +98,22 @@ REPO_ROOT = Path(__file__).resolve().parents[1]   # from a file in backend/
 ```
 
 This matters when the app is started by systemd. Paths in the `dashboard`
-(`assets/…`) are not file paths; they are URLs under `frontend/`.
+(`assets/...`) are not file paths; they are URLs under `frontend/`.
+
+## Block types
+
+| Type | File | What it does |
+|---|---|---|
+| `spectral_features` | `blocks/pre.py` | FFT frames -> averaged bins in dB |
+| `reshape` | `blocks/pre.py` | shape + dtype for the model |
+| `model` (the `model:` section) | `blocks/model.py` | ONNX Runtime, `target: cpu` or `tidl` |
+| `reconstruction_error` | `blocks/post.py` | MSE / MAE between two saved results |
+| `threshold` | `blocks/post.py` | number -> label |
+| `board_leds` | `blocks/board.py` | shows a label on the board's red/green LEDs; no-op off the board |
+
+Each class's docstring lists its settings. A block can also define `close()`,
+which the engine calls when the demo is switched or the app stops
+(`board_leds` turns the LEDs off there).
 
 ## Widgets
 

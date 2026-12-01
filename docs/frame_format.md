@@ -14,9 +14,12 @@ loaded. The browser clears the grid and builds the widgets from it.
 {"type": "demo",
  "name": "fan_blade_anomaly",
  "title": "Fan Blade Anomaly Detection",
+ "description": "An autoencoder learned ...",
  "scenarios": [{"id": "normal", "label": "Normal"},
                {"id": "damage", "label": "Blade Damage"}],
  "active_scenario": "normal",
+ "pipeline": [{"name": "spectral_features", "section": "pre"}, ...,
+              {"name": "model", "section": "model"}, ...],
  "dashboard": [ ...the YAML dashboard list... ]}
 ```
 
@@ -26,6 +29,10 @@ loaded. The browser clears the grid and builds the widgets from it.
   demo with no `input` (like `_template.yaml`).
 - `dashboard` is the YAML list with every config reference
   (`post.threshold.limit`) already replaced by its value.
+- `pipeline` lists the blocks in run order (used by the `pipeline_view` widget);
+  `[]` for a demo with no input.
+- When a scenario button is pressed the server updates `active_scenario` for
+  tabs that connect later; open tabs follow `frame.scenario` instead.
 - While no input is configured the engine idles, so no "frame" messages follow.
 
 ## "frame" message
@@ -44,13 +51,26 @@ loaded. The browser clears the grid and builds the widgets from it.
 
 | Key | Contents |
 |---|---|
-| `seq` | window counter, increasing |
+| `seq` | window counter, increasing; restarts at 1 when a demo is loaded |
 | `scenario` | id of the scenario playing now |
 | `signals.channels` | the `input.columns` names |
 | `signals.window` | the raw window, one list per channel, before pre-processing |
 | `outputs` | results saved with `output:` by `post` blocks, named in the YAML |
 | `timing_us` | microseconds per block, keyed by block name, plus `total` |
 | `system` | `cpu_pct`, `mem_pct`, and `fps` (rolling average over 30 windows) |
+
+## "error" message
+
+Sent when a command fails (unknown demo, bad YAML, unknown scenario) or a block
+raises an error. The dashboard shows it for a few seconds. A demo that fails to
+load leaves the current one running; a block error falls back to the welcome
+screen.
+
+```json
+{"type": "error", "message": "Could not load 'my_demo': my_demo.yaml: missing input.columns"}
+```
+
+A tab only receives errors that happen while it is connected.
 
 ## Source paths
 
@@ -64,7 +84,7 @@ One exception: `source: scenarios` (for `scenario_buttons`) reads the
 between frames. The widget highlights the button whose `id` equals
 `frame.scenario`.
 
-## `GET /demos` (draft)
+## `GET /demos`
 
 JSON list used to fill the dropdown; files starting with `_` are left out.
 
@@ -82,3 +102,8 @@ JSON commands, applied by the engine between windows:
 ```
 
 `scenario` is a scenario `id` from the YAML.
+
+Replies: `202 {"ok": true}` when the command is queued (it is applied before
+the next window; problems arrive as an "error" message), or
+`400 {"ok": false, "error": "..."}` when the JSON is not one of the two
+commands above.
